@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pathtent PDF 분석</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">Pathtent</div>
+        <div class="tagline">PDF 명세서 기반 요약 · 질의응답</div>
+      </header>
+
+      <main class="layout">
+        <section class="panel upload-panel">
+          <div class="panel-header">
+            <h1>명세서 업로드</h1>
+            <p>PDF를 올리면 자동 요약이 생성되고 챗봇 패널이 열립니다.</p>
+          </div>
+
+          <div class="dropzone" id="dropzone">
+            <input id="file-input" type="file" accept="application/pdf" />
+            <div class="dropzone-content">
+              <div class="dropzone-title">PDF를 드래그하거나 클릭해서 업로드</div>
+              <div class="dropzone-subtitle">최적화된 요약 + 문서 Q&A</div>
+            </div>
+          </div>
+
+          <div class="status" id="status">대기 중</div>
+
+          <div class="preview" id="preview">
+            <div class="preview-header">
+              <span id="filename">파일 미리보기</span>
+              <span class="pill" id="summary-pill">요약 대기</span>
+            </div>
+            <div class="preview-body">
+              <embed id="pdf-preview" type="application/pdf" />
+            </div>
+          </div>
+        </section>
+
+        <section class="panel chat-panel" id="chat-panel">
+          <div class="panel-header">
+            <h2>AI 챗봇</h2>
+            <p>문서 기반 요약 및 질의응답</p>
+          </div>
+
+          <div class="chat" id="chat"></div>
+
+          <form class="chat-input" id="chat-form">
+            <input
+              type="text"
+              id="chat-message"
+              placeholder="문서에 대해 궁금한 점을 물어보세요"
+              autocomplete="off"
+            />
+            <button type="submit">전송</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
